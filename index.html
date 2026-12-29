@@ -199,4 +199,14 @@ document.addEventListener("click",e=>{
  t.classList.add("phong");setTimeout(()=>t.classList.remove("phong"),250)},true)
 </script>
 <script>{const c=document.getElementById("chao");c.onclick=()=>c.close()}</script>
+<script>{let ac;
+function keu(f,tre,dai,loai,to){const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+tre;
+ o.type=loai;o.frequency.value=f;g.gain.setValueAtTime(to,t);g.gain.exponentialRampToValueAtTime(.001,t+dai);
+ o.connect(g);g.connect(ac.destination);o.start(t);o.stop(t+dai)}
+document.addEventListener("click",e=>{
+ const q=e.target.closest(".lat"),n=e.target.closest("button,.cta,nav a,.item img,#chao");
+ if(!q&&!n)return;
+ try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume();
+  if(q&&q.getAttribute("aria-pressed")!=="true")[523,659,784,1047,1319].forEach((f,i)=>keu(f,i*.09,.35,"triangle",.25));
+  else keu(620,0,.09,"sine",.2)}catch(x){}},true)}</script>
 </body></html>
