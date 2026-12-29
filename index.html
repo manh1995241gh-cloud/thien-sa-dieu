@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Thiên Hoạt Hình Sa Điêu</title>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@700;800&family=Nunito:wght@500;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#bfeaff;--card:#fff;--ink:#1d1b4b;--y:#ffd93d;--p:#ff5fa2;--g:#7ee081;--o:#ff9f43;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#17153b;--card:#2b2866;--ink:#fff6d6;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#17153b;--card:#2b2866;--ink:#fff6d6;color-scheme:dark}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:500 16px Nunito,sans-serif}
+main{max-width:900px;margin:auto;padding:16px}
+h1{font:800 clamp(30px,8vw,56px)/1.15 'Baloo 2',cursive;margin:8px 0}
+.face{width:88px;height:80px;background:var(--y);border:4px solid var(--ink);border-radius:50% 50% 45% 45%;position:relative;transform:rotate(-7deg)}
+.face:before{content:"◉  o";white-space:pre;position:absolute;top:8px;left:17px;font:800 26px sans-serif;color:#1d1b4b}
+.face:after{content:"";position:absolute;left:22px;bottom:12px;width:38px;height:20px;background:var(--p);border:3px solid #1d1b4b;border-radius:2px 2px 30px 30px}
+.box,.item{background:var(--card);border:3px solid var(--ink);border-radius:20px;box-shadow:5px 5px 0 var(--ink);padding:12px;margin:16px 0}
+button,input,select{font:800 15px Nunito,sans-serif;border:3px solid var(--ink);border-radius:14px;padding:8px 12px;max-width:100%}
+input,select{background:var(--card);color:var(--ink);width:100%;margin:4px 0}
+button{background:var(--y);color:#1d1b4b;cursor:pointer;margin:3px}button:disabled{opacity:.5}
+button:focus-visible{outline:4px solid var(--p)}
+.tabs button:nth-child(2){background:var(--p)}.tabs button:nth-child(3){background:var(--g)}.tabs button:nth-child(4){background:var(--o)}.tabs button:nth-child(5){background:#8fd3ff}
+.tabs button[aria-pressed=true]{transform:translateY(-4px) rotate(-2deg);box-shadow:0 5px 0 var(--ink)}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px}
+.item{margin:0;padding:8px}.item img{width:100%;aspect-ratio:1;object-fit:contain;background:#fff;border-radius:12px}
+[hidden]{display:none!important}
+</style></head><body><main>
+<div class="face" aria-hidden="true"></div>
+<h1>Thiên Hoạt Hình Sa Điêu</h1>
+<p>Kho đồ nghề tấu hài: chọn ảnh, tải về, dựng phim.</p>
+<form class="box" id="login"><b>Đăng nhập hoặc tạo tài khoản</b>
+<input id="name" required pattern="[A-Za-z0-9_]{3,20}" maxlength="20" placeholder="Tên tài khoản (không dấu, không cách)" autocomplete="username" autocapitalize="none">
+<input id="pass" type="password" required minlength="6" placeholder="Mật khẩu (từ 6 ký tự)" autocomplete="current-password">
+<button name="in">Đăng nhập</button><button name="up">Đăng ký</button></form>
+<div class="box" id="acct" hidden><b id="who"></b><br><button id="out">Đăng xuất</button></div>
+<form class="box" id="up" hidden><b>Đăng ảnh mới</b>
+<input id="title" required maxlength="60" placeholder="Tên ảnh">
+<select id="cat"><option>Nhân vật</option><option>Hiệu ứng</option><option>Bối cảnh</option><option>Đạo cụ</option></select>
+<input id="file" type="file" required accept="image/png,image/jpeg,image/webp,image/gif">
+<button id="send">Đăng ảnh</button></form>
+<div class="tabs" id="tabs"></div>
+<input id="q" placeholder="Tìm theo tên ảnh">
+<p id="msg" role="status">Đang tải kho ảnh…</p><div id="grid"></div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script>
+// Điền 2 dòng này theo dự án Supabase của bạn
+const URL_DA="https://rnhkqqpmtcbjrmmydvdg.supabase.co";
+const KHOA="sb_publishable_l1nsvYNNEP-aExaPfBVHyA_J-uBg_Zf";
+const DUOI="@manh1995241gh-cloud.github.io";
+const $=i=>document.getElementById(i),say=t=>$("msg").textContent=t;
+const CATS=["Tất cả","Nhân vật","Hiệu ứng","Bối cảnh","Đạo cụ","Đã lưu"];
+let sb,user=null,posts=[],tab=CATS[0];
+const saved=()=>user?.user_metadata?.saved||[];
+function btn(t,fn){const b=document.createElement("button");b.type="button";b.textContent=t;b.onclick=fn;return b}
+CATS.forEach(c=>$("tabs").append(btn(c,()=>{tab=c;render()})));
+const link=p=>sb.storage.from("anh").getPublicUrl(p.path).data.publicUrl;
+async function download(p){
+ try{const r=await fetch(link(p));if(!r.ok)throw 0;const blob=await r.blob();
+  const name=p.title.replace(/[^\p{L}\p{N} _-]/gu,"-")+"."+p.path.split(".").pop();
+  const file=new File([blob],name,{type:blob.type});
+  if(matchMedia("(pointer:coarse)").matches&&navigator.canShare?.({files:[file]})){
+   try{await navigator.share({files:[file]});return}catch(e){if(e.name==="AbortError")return}}
+  const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;a.click();
+  setTimeout(()=>URL.revokeObjectURL(a.href),60000);
+ }catch(e){say("Chưa tải được ảnh. Hãy thử lại.")}}
+function render(){
+ [...$("tabs").children].forEach(b=>b.setAttribute("aria-pressed",b.textContent===tab));
+ const q=$("q").value.toLowerCase();
+ const list=posts.filter(p=>(tab===CATS[0]||(tab==="Đã lưu"?saved().includes(p.id):p.cat===tab))&&p.title.toLowerCase().includes(q));
+ $("grid").replaceChildren(...list.map(p=>{
+  const d=document.createElement("div");d.className="item";
+  const i=document.createElement("img");i.src=link(p);i.alt=p.title;i.loading="lazy";
+  const n=document.createElement("p");n.textContent=p.title+" ("+p.cat+")";
+  d.append(i,n,btn("Tải về máy",()=>download(p)));
+  if(user){const has=saved().includes(p.id);
+   d.append(btn(has?"Bỏ lưu":"Yêu thích",async()=>{
+    const {error}=await sb.auth.updateUser({data:{saved:has?saved().filter(x=>x!==p.id):[...saved(),p.id]}});
+    if(error)say("Chưa lưu được.")}))}
+  if(user&&user.id===p.owner)d.append(btn("Xoá",async()=>{
+   if(!confirm("Xoá ảnh này?"))return;
+   const {error}=await sb.from("posts").delete().eq("id",p.id);
+   if(error)return say("Chưa xoá được.");
+   await sb.storage.from("anh").remove([p.path]);load()}));
+  return d}));
+ say(list.length?"":"Chưa có ảnh nào ở mục này.")}
+async function load(){
+ const {data,error}=await sb.from("posts").select("*").order("created_at",{ascending:false});
+ if(error)return say("Chưa tải được kho ảnh: "+error.message);
+ posts=data;render()}
+$("q").oninput=()=>sb&&render();
+$("login").onsubmit=async e=>{e.preventDefault();if(!sb)return;
+ const c={email:$("name").value.trim().toLowerCase()+DUOI,password:$("pass").value},isNew=e.submitter?.name==="up";
+ const {data,error}=isNew?await sb.auth.signUp(c):await sb.auth.signInWithPassword(c);
+ say(error?(/already/i.test(error.message)?"Tên này đã có người dùng.":/credentials/i.test(error.message)?"Sai tên hoặc mật khẩu.":error.message):isNew&&!data.session?"Chủ web cần tắt Confirm email trong Supabase.":"")};
+$("out").onclick=()=>sb.auth.signOut();
+$("up").onsubmit=async e=>{e.preventDefault();const f=$("file").files[0];$("send").disabled=true;say("Đang đăng ảnh…");
+ const path=user.id+"/"+crypto.randomUUID()+"."+f.type.split("/")[1].replace("jpeg","jpg");
+ let {error}=await sb.storage.from("anh").upload(path,f);
+ if(!error)({error}=await sb.from("posts").insert({title:$("title").value.trim(),cat:$("cat").value,path}));
+ $("send").disabled=false;
+ if(error)return say("Chưa đăng được: "+error.message);
+ $("up").reset();load()};
+if(!URL_DA.startsWith("https://"))say("Website chưa được nối với Supabase. Xem hướng dẫn cài đặt.");
+else{sb=supabase.createClient(URL_DA,KHOA);
+ sb.auth.onAuthStateChange((_,s)=>{user=s?.user||null;
+  $("login").hidden=!!user;$("acct").hidden=$("up").hidden=!user;
+  $("who").textContent=user?"Chào "+user.email.split("@")[0]:"";render()});
+ load()}
+</script></body></html>
