@@ -150,6 +150,7 @@ function render(){
   const d=document.createElement("div");d.className="item";
   const i=document.createElement("img");i.src=link(p);i.alt=p.title;i.loading="lazy";
   const n=document.createElement("p");n.textContent=p.title+" ("+p.cat+")"+(typeof p.downloads==="number"?" · "+p.downloads+" lượt tải":"");
+  if(p.ten)n.textContent+=" · Đăng bởi "+p.ten;
   d.append(i,n,btn("Tải về máy",()=>download(p)));
   if(user){const has=saved().includes(p.id);
    d.append(btn(has?"Bỏ lưu":"Yêu thích",async()=>{
