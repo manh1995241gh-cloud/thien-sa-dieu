@@ -275,7 +275,7 @@ footer{background:#0f3d2e!important;color:#d1fae5!important;border:0!important;b
 <input id="name" required pattern="[A-Za-z0-9_]{3,20}" maxlength="20" placeholder="Tên tài khoản (không dấu, không cách)" autocomplete="username" autocapitalize="none">
 <input id="pass" type="password" required minlength="6" placeholder="Mật khẩu (từ 6 ký tự)" autocomplete="current-password">
 <button name="in">Đăng nhập</button><button name="up">Đăng ký</button></form>
-<div class="box" id="acct" hidden><span class="av to" id="myav"></span><b id="who"></b><div id="tktoi" class="baso"></div><div class="xuong"><p>Tên hiển thị:</p><input id="tenht" maxlength="30" placeholder="Để trống thì dùng tên tài khoản"><p>Giới tính:</p><select id="gt"><option value="">Không tiết lộ</option><option>Nam</option><option>Nữ</option><option>Khác</option></select><p>🧍 Xưởng tạo nhân vật</p><img id="xem" alt="Nhân vật đang tạo"><div id="bonv"></div><div id="chonnv"></div><button type="button" id="luuhs">💾 Lưu hồ sơ và nhân vật</button><button type="button" id="nvav">Dùng làm avatar</button></div><p>Danh hiệu của bạn:</p><div id="khodh"></div><button type="button" id="mokd" hidden>🛡️ Kiểm duyệt</button><button type="button" id="lstai">📜 Lịch sử tải</button><button type="button" id="xemtoi">Xem hồ sơ của tôi</button><p>Tiểu sử của bạn:</p><textarea id="bio" maxlength="200" rows="3" placeholder="Giới thiệu đôi chút về bạn…"></textarea><button type="button" id="luubio">Lưu tiểu sử</button><p>Chọn avatar có sẵn:</p><div id="chon"></div><label>Hoặc tải ảnh của bạn:<input id="avf" type="file" accept="image/png,image/jpeg,image/webp"></label><button id="out">Đăng xuất</button></div>
+<div class="box" id="acct" hidden><span class="av to" id="myav"></span><b id="who"></b><div id="tktoi" class="baso"></div><div class="xuong"><p>Tên hiển thị:</p><input id="tenht" maxlength="30" placeholder="Để trống thì dùng tên tài khoản"><p>Giới tính:</p><select id="gt"><option value="">Không tiết lộ</option><option>Nam</option><option>Nữ</option><option>Khác</option></select><button type="button" id="luuhs">💾 Lưu hồ sơ</button></div><p>Danh hiệu của bạn:</p><div id="khodh"></div><button type="button" id="mokd" hidden>🛡️ Kiểm duyệt</button><button type="button" id="lstai">📜 Lịch sử tải</button><button type="button" id="xemtoi">Xem hồ sơ của tôi</button><p>Tiểu sử của bạn:</p><textarea id="bio" maxlength="200" rows="3" placeholder="Giới thiệu đôi chút về bạn…"></textarea><button type="button" id="luubio">Lưu tiểu sử</button><p>Chọn avatar có sẵn:</p><div id="chon"></div><label>Hoặc tải ảnh của bạn:<input id="avf" type="file" accept="image/png,image/jpeg,image/webp"></label><button id="out">Đăng xuất</button></div>
 <form class="box" id="up" hidden><b>Đăng ảnh mới</b>
 <input id="title" required maxlength="60" placeholder="Tên ảnh">
 <select id="cat"><option>Nhân vật</option><option>Hiệu ứng</option><option>Bối cảnh</option><option>Đạo cụ</option><option>Biểu cảm</option></select>
@@ -289,7 +289,6 @@ footer{background:#0f3d2e!important;color:#d1fae5!important;border:0!important;b
 <section id="hoptac"><h2>Hợp tác cùng chúng tôi</h2><div class="box"><p><b>Họa sĩ và người làm phim:</b> đóng góp vật liệu do bạn tự sáng tác.</p><p><b>Kênh và nhãn hàng:</b> cùng sản xuất nội dung hoạt hình hài.</p><div id="lienhe"><b>Liên hệ</b><br><a class="cta" href="https://www.tiktok.com/@nam.dng208" target="_blank" rel="noopener">TikTok: @nam.dng208</a><a class="cta" href="https://zalo.me/0373823769" target="_blank" rel="noopener">Zalo: 0373823769</a><button type="button" id="dc">Discord: rip_m199_59299 (chạm để chép)</button></div></div></section>
 <footer>© 2026 Thiên Hoạt Hình Sa Điêu. Chỉ đăng nội dung bạn có quyền chia sẻ.</footer>
 </main>
-<script src="nhanvat.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
@@ -407,7 +406,7 @@ function hsToi(){if(!user)return;$("mokd").hidden=!laMod();napToi();$("tktoi").i
 function moHS(id,ten){
  ten=ten||posts.find(p=>p.owner===id)?.ten||(user&&user.id===id?user.email.split("@")[0]:"Thành viên");
  const cua=posts.filter(p=>p.owner===id);setAv($("hsav"),prof[id]); $("hsten").textContent=tenHT(id,ten);if(chuc[id]==="admin")$("hsten").append(tich());$("hsten").dataset.ten=ten;$("tenthat").textContent=tenHT(id,ten)!==ten?"Tên tài khoản: "+ten:"";
- const m=hs[id]||{};$("hsgt").textContent=m.gt?"Giới tính: "+m.gt:"";$("hsnv").hidden=!m.nv;if(m.nv)$("hsnv").src=veHinh(m.nv);
+ const m=hs[id]||{};$("hsgt").textContent=m.gt?"Giới tính: "+m.gt:"";
  $("bdo").hidden=!user||user.id===id;$("bdin").value=bd[id]||"";$("bdm").textContent="";
  $("bdluu").onclick=()=>luuBD(id,ten);
  $("hshh").replaceChildren(hieu(id,true));$("hsbio").textContent=tieuSu[id]||"Chưa có tiểu sử.";
@@ -442,56 +441,13 @@ function veTD(id){const b=$("td");b.hidden=!!user&&user.id===id;const co=!!user&
   if(r.error){b.textContent="Chưa theo dõi được";return}
   fl=co?fl.filter(x=>!(x.follower===user.id&&x.target===id)):[...fl,{follower:user.id,target:id}];moHS(id,$("hsten").dataset.ten);tienDo()}}
 let hs={};
-const DA=["#ffe0c2","#f3c29a","#d99a6c","#9c6644"],MAU=["#2b1b14","#8a4b21","#f2c14e","#e63946","#7c3aed","#0ea5e9","#22b81b","#ff5fa2","#f4f4f4"];
-const MUC=[["da","Màu da",4],["mat","Gương mặt",4],["toc","Kiểu tóc",6],["mt","Màu tóc",9],["ao","Kiểu áo",4],["ma","Màu áo",9],["quan","Kiểu quần",3],["mq","Màu quần",9],["pk","Phụ kiện",6]];
-let nvt={m:1,bd:0,bm:0,ba:0,bq:0,bg:0,bp:0,da:0,mat:0,toc:1,mt:0,ao:0,ma:5,quan:0,mq:0,pk:0};
-
-const TENBO=["Luật sư","Bác sĩ","Cứu hoả","Neon Dog"];
-const MUC2=[["bd","Tóc & đầu",4],["bm","Gương mặt",5],["ba","Áo",4],["bq","Quần",4],["bg","Giày",4],["bp","Phụ kiện",5]];
-function veAnime(o){const v=(k,n)=>{const x=Math.floor(Number(o[k])||0);return x>=0&&x<n?x:0};
- const im=(b,k)=>{const [x,y,w,h,u]=BO[b][k];return '<image preserveAspectRatio="none" x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" href="'+u+'"/>'};
- const a=v("ba",4),q=v("bq",4),g=v("bg",4),p=v("bp",5);
- const L=(d,e)=>'<path d="'+d+'" fill="none" stroke="#3a1c14" stroke-width="7" stroke-linecap="round" '+(e||"")+'/>';
- const mat=(x)=>'<ellipse cx="'+x+'" cy="295" rx="14" ry="19" fill="#3a1c14"/><circle cx="'+(x+5)+'" cy="287" r="6" fill="#fff"/>';
- const mieng=L("M240 362Q262 384 284 362");
- const mat5=[mat(212)+mat(312)+mieng,L("M192 298Q212 272 232 298")+L("M292 298Q312 272 332 298")+'<path d="M232 355Q262 405 292 355Z" fill="#b83246"/>',
-  L("M190 270L232 284M334 270L292 284")+mat(212)+mat(312)+L("M242 374Q262 358 282 374"),mat(212)+L("M292 298H334")+'<ellipse cx="262" cy="370" rx="14" ry="17" fill="#b83246"/>',""][v("bm",5)];
- const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="-138 0 800 1200" width="400" height="600">'+im(g,"chanT")+im(g,"chanP")+im(q,"quanT")+im(q,"quanP")
-  +im(a,"tayT")+im(a,"tayP")+im(a,"than")+im(a,"tayaoT")+im(a,"tayaoP")+im(v("bd",4),"dau")+mat5+(p?im(p-1,"pk"):"")+'</svg>';
- return "data:image/svg+xml,"+encodeURIComponent(svg)}
-function veHinh(o){o=o||{};if(o.m)return veAnime(o);const v=(k,n)=>{const x=Math.floor(Number(o[k])||0);return x>=0&&x<n?x:0};
- const da=DA[v("da",4)],mt=MAU[v("mt",9)],ma=MAU[v("ma",9)],mq=MAU[v("mq",9)];
- const P=(d,f,e="")=>'<path d="'+d+'" fill="'+f+'" '+e+'/>';
- const sau=["","","",P("M45 80Q40 20 100 18T155 80L165 180Q100 200 35 180Z",mt),'<circle cx="48" cy="38" r="24" fill="'+mt+'"/><circle cx="152" cy="38" r="24" fill="'+mt+'"/>',P("M42 90Q35 20 100 18T158 90L162 135Q100 150 38 135Z",mt)][v("toc",6)];
- const truoc=["",P("M50 70Q55 22 100 22T150 70Q120 45 95 55T50 70Z",mt),P("M46 76L50 30L70 45L82 10L100 40L122 8L130 44L155 28L152 76Q100 42 46 76Z",mt),P("M50 72Q60 25 100 24T150 72Q110 68 92 42Q80 66 50 72Z",mt),P("M50 68Q55 22 100 22T150 68Q100 46 50 68Z",mt),P("M48 72Q50 22 100 22T152 72L140 66H60Z",mt)][v("toc",6)];
- const quan=[P("M70 205H130L134 272H108L100 228L92 272H66Z",mq),P("M70 205H130L133 242H106L100 226L94 242H67Z",mq),P("M70 205H130L150 252H50Z",mq)][v("quan",3)];
- const k=v("ao",4),ao=P("M68 135Q100 122 132 135L134 210H66Z",ma)+P("M70 137L44 188L58 197L76 165ZM130 137L156 188L142 197L124 165Z",ma)
-  +["",P("M72 132Q100 165 128 132Q100 118 72 132ZM80 180H120L126 202H74Z",ma),P("M86 130L100 168L114 130Z","#fff")+P("M97 140H103L106 172L100 180L94 172Z","#e63946"),P("M68 190L58 262H94L100 200L106 262H142L132 190Z",ma)+P("M88 128Q100 140 112 128","none")][k];
- const mat=['<circle cx="80" cy="80" r="6"/><circle cx="120" cy="80" r="6"/>'+P("M82 100Q100 118 118 100","none",'stroke="#2a1200" stroke-width="4"'),
-  P("M70 82Q80 70 90 82M110 82Q120 70 130 82","none",'stroke="#2a1200" stroke-width="4"')+P("M80 98Q100 128 120 98Z","#8b1e2d"),
-  P("M70 74L90 82M130 74L110 82","none",'stroke="#2a1200" stroke-width="5"')+P("M85 108Q100 96 115 108","none",'stroke="#2a1200" stroke-width="4"'),
-  '<circle cx="80" cy="80" r="6"/>'+P("M110 80H130","none",'stroke="#2a1200" stroke-width="4"')+'<circle cx="100" cy="103" r="9" fill="#8b1e2d"/>'][v("mat",4)];
- const pk=["",'<g fill="none" stroke="#14180f" stroke-width="4"><circle cx="80" cy="80" r="15"/><circle cx="120" cy="80" r="15"/><path d="M95 80h10"/></g>',P("M62 70H96L92 92H68ZM104 70H138L132 92H108ZM96 74H104V79H96Z","#111"),P("M50 56Q55 16 100 16T150 56H180V64H50Z","#e63946"),P("M66 34L62 2L82 18L100 -2L118 18L138 2L134 34Z","#ffd000",'stroke="#b77900" stroke-width="3"'),P("M100 28L72 12V46ZM100 28L128 12V46Z","#ff2d7a")+'<circle cx="100" cy="28" r="7" fill="#ffd000"/>'][v("pk",6)];
- const svg='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 -10 200 300" width="400" height="600"><g stroke="#2a1200" stroke-width="3" stroke-linejoin="round">'+sau
-  +'<g fill="'+da+'"><rect x="76" y="235" width="14" height="40"/><rect x="110" y="235" width="14" height="40"/><circle cx="50" cy="196" r="10"/><circle cx="150" cy="196" r="10"/></g>'
-  +P("M62 272H94V286H58ZM106 272H138L142 286H106Z","#333")+quan+ao+'<ellipse cx="100" cy="80" rx="52" ry="54" fill="'+da+'"/>'+truoc+'</g><g fill="#2a1200">'+mat+'</g>'+pk+'</svg>';
- return "data:image/svg+xml,"+encodeURIComponent(svg)}
-function veXuong(){$("xem").src=veHinh(nvt);
- $("chonnv").replaceChildren(...(nvt.m?MUC2:MUC).map(([k,t,n])=>{const d=document.createElement("div");d.className="dong";
-  const doi=b=>{nvt[k]=((nvt[k]||0)+b+n)%n;veXuong()},a=document.createElement("span");a.textContent=t+" "+((nvt[k]||0)+1)+"/"+n;
-  d.append(btn("‹",()=>doi(-1)),a,btn("›",()=>doi(1)));return d}))}
 function napToi(){if(!user)return;const m=hs[user.id]||{};
  if(napToi.id===user.id)return;napToi.id=user.id;
- $("tenht").value=m.ten_ht||"";$("gt").value=m.gt||"";nvt={...nvt,...(m.nv||{})};veXuong()}
-async function luuHS(){if(!user)return;const moi={id:user.id,ten_ht:$("tenht").value.trim(),gt:$("gt").value,nv:{...nvt}};
+ $("tenht").value=m.ten_ht||"";$("gt").value=m.gt||"";}
+async function luuHS(){if(!user)return;const moi={id:user.id,ten_ht:$("tenht").value.trim(),gt:$("gt").value};
  const {error}=await sb.from("profiles").upsert(moi);
  if(error)return say("Chưa lưu được hồ sơ: "+error.message);
- hs[user.id]=moi;hsToi();render();say("Đã lưu hồ sơ và nhân vật.")}
-async function nvAvatar(){if(!user)return;const m=new Image();m.src=veHinh(nvt);await m.decode();
- const c=document.createElement("canvas");c.width=c.height=256;const g=c.getContext("2d");g.fillStyle="#cdeeff";g.fillRect(0,0,256,256);g.drawImage(m,0,0,400,400,0,0,256,256);
- const blob=await new Promise(r=>c.toBlob(r,"image/jpeg",.9)),path=user.id+"/avatar-"+Date.now()+".jpg";
- const {error}=await sb.storage.from("anh").upload(path,blob);
- if(error)return say("Chưa tạo được avatar.");await luuAv(path)}
+ hs[user.id]=moi;hsToi();render();say("Đã lưu hồ sơ.")}
 const laMod=()=>!!user&&!!chuc[user.id];
 let baiBC=null;
 async function duyet(p){const {error}=await sb.from("posts").update({duyet:true}).eq("id",p.id);if(error)return say("Chưa duyệt được.");await load();if($("kd").open)moKD()}
@@ -679,7 +635,7 @@ k.addEventListener("drop",e=>{e.preventDefault();k.classList.remove("keo");const
  const t=document.getElementById("title");if(!t.value)t.value=f.name.replace(/\.[^.]+$/,"").slice(0,60)});
 ["dragover","drop"].forEach(t=>addEventListener(t,e=>e.preventDefault()))}</script>
 <script>document.querySelectorAll("#loai button").forEach(b=>b.onclick=()=>{loai=b.dataset.l;document.querySelectorAll("#loai button").forEach(x=>x.setAttribute("aria-pressed",x===b));veBXH()})</script>
-<dialog id="xemhs" aria-labelledby="hsten"><div id="hshh"></div><span class="av to" id="hsav"></span><h2 id="hsten"></h2><small id="tenthat"></small><div id="hsgt"></div><img id="hsnv" alt="Nhân vật của thành viên" hidden><div id="bdo"><input id="bdin" maxlength="30" placeholder="Đặt biệt danh cho người này"><button type="button" id="bdluu">Lưu biệt danh</button><p id="bdm" role="status"></p></div><p id="hsbio"></p><div id="hsso" class="baso"></div><button type="button" id="td"></button><form method="dialog"><button>Đóng</button></form></dialog>
+<dialog id="xemhs" aria-labelledby="hsten"><div id="hshh"></div><span class="av to" id="hsav"></span><h2 id="hsten"></h2><small id="tenthat"></small><div id="hsgt"></div><div id="bdo"><input id="bdin" maxlength="30" placeholder="Đặt biệt danh cho người này"><button type="button" id="bdluu">Lưu biệt danh</button><p id="bdm" role="status"></p></div><p id="hsbio"></p><div id="hsso" class="baso"></div><button type="button" id="td"></button><form method="dialog"><button>Đóng</button></form></dialog>
 <script>$("xemtoi").onclick=()=>user&&moHS(user.id,user.email.split("@")[0]);
 $("luubio").onclick=async()=>{if(!user)return;const bio=$("bio").value.trim();
  const {error}=await sb.from("profiles").upsert({id:user.id,bio});
@@ -694,8 +650,7 @@ function dongHo(){const c=HET-Date.now(),d=$("dong");
  if(c<=0)d.textContent="Sự kiện đã kết thúc";else{const x=Math.floor(c/1000);d.textContent="⏳ Còn "+Math.floor(x/86400)+" ngày "+Math.floor(x/3600)%24+" giờ "+Math.floor(x/60)%60+" phút "+x%60+" giây"}
  if(vipHet&&laVip&&vipHet<=Date.now()){laVip=false;load()}}
 veNV();dongHo();setInterval(dongHo,1000)</script>
-<script>$("luuhs").onclick=luuHS;$("nvav").onclick=nvAvatar;TENBO.forEach((t,i)=>$("bonv").append(btn(t,()=>{nvt={...nvt,m:1,bd:i,ba:i,bq:i,bg:i,bp:i?i+1:1};veXuong()})));
-$("bonv").append(btn("Kiểu đơn giản",()=>{nvt.m=0;veXuong()}));veXuong()</script>
+<script>$("luuhs").onclick=luuHS</script>
 <dialog id="ls" aria-labelledby="lst"><h2 id="lst"></h2><div id="lsds"></div><form method="dialog"><button>Đóng</button></form></dialog>
 <script>async function moLS(loai){const tai=loai==="tai",o=$("lsds");
  $("lst").textContent=tai?"📜 Lịch sử tải":"🏅 Nhận VIP từ sự kiện";o.textContent="Đang tải…";$("ls").showModal();
