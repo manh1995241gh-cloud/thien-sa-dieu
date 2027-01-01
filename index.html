@@ -218,8 +218,8 @@ body.khach #login{display:block!important;margin-top:8vh;text-align:center}
 <form class="box" id="up" hidden><b>Đăng ảnh mới</b>
 <input id="title" required maxlength="60" placeholder="Tên ảnh">
 <select id="cat"><option>Nhân vật</option><option>Hiệu ứng</option><option>Bối cảnh</option><option>Đạo cụ</option><option>Biểu cảm</option></select>
-<input id="file" type="file" required accept="image/png,image/jpeg,image/webp,image/gif">
-<p class="pc">Trên máy tính: bạn có thể kéo thả ảnh vào khung này.</p><label id="ovip" hidden><input type="checkbox" id="cvip" style="width:auto"> 👑 Đăng làm ảnh VIP (chỉ thành viên VIP xem và tải được)</label><br><button id="send">Đăng ảnh</button></form>
+<input id="file" type="file" multiple required accept="image/png,image/jpeg,image/webp,image/gif">
+<p class="pc">Trên máy tính: bạn có thể kéo thả ảnh vào khung này.</p><label id="ovip" hidden><input type="checkbox" id="cvip" style="width:auto"> 👑 Đăng làm ảnh VIP (chỉ thành viên VIP xem và tải được)</label><br><p>Chọn được tối đa 20 ảnh cho một bộ, mỗi ảnh dưới 5 MB.</p><button id="send">Đăng ảnh</button></form>
 <div class="tabs" id="tabs"></div>
 <input id="q" placeholder="Tìm theo tên ảnh">
 <p id="msg" role="status">Đang tải kho ảnh…</p><div id="grid"></div>
@@ -227,6 +227,7 @@ body.khach #login{display:block!important;margin-top:8vh;text-align:center}
 <section id="hoptac"><h2>Hợp tác cùng chúng tôi</h2><div class="box"><p><b>Họa sĩ và người làm phim:</b> đóng góp vật liệu do bạn tự sáng tác.</p><p><b>Kênh và nhãn hàng:</b> cùng sản xuất nội dung hoạt hình hài.</p><div id="lienhe"><b>Liên hệ</b><br><a class="cta" href="https://www.tiktok.com/@nam.dng208" target="_blank" rel="noopener">TikTok: @nam.dng208</a><a class="cta" href="https://zalo.me/0373823769" target="_blank" rel="noopener">Zalo: 0373823769</a><button type="button" id="dc">Discord: rip_m199_59299 (chạm để chép)</button></div></div></section>
 <footer>© 2026 Thiên Hoạt Hình Sa Điêu. Chỉ đăng nội dung bạn có quyền chia sẻ.</footer>
 </main>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
 <script>
 // Điền 2 dòng này theo dự án Supabase của bạn
@@ -435,7 +436,13 @@ async function download(p){
   if(p.vip){if(!laVip)return say("Ảnh này chỉ dành cho thành viên VIP.");
    const v=await sb.storage.from("vip").download(p.vpath);if(v.error)throw v.error;blob=v.data}
   else{const r=await fetch(link(p));if(!r.ok)throw 0;blob=await r.blob()}
-  const name=p.title.replace(/[^\p{L}\p{N} _-]/gu,"-")+"."+(p.vpath||p.path).split(".").pop();
+  let duoi=(p.vpath||p.path).split(".").pop();
+  if(p.them?.length){say("Đang gói "+(p.them.length+1)+" ảnh…");const z=new JSZip();z.file("01."+duoi,blob);let k=1;
+   for(const q of p.them){let b;if(p.vip){const r=await sb.storage.from("vip").download(q);if(r.error)throw r.error;b=r.data}
+    else{const r=await fetch(link({path:q}));if(!r.ok)throw 0;b=await r.blob()}
+    z.file(String(++k).padStart(2,"0")+"."+q.split(".").pop(),b)}
+   blob=await z.generateAsync({type:"blob"});duoi="zip"}
+  const name=p.title.replace(/[^\p{L}\p{N} _-]/gu,"-")+"."+duoi;
   const file=new File([blob],name,{type:blob.type});
   if(/iPhone|iPad|iPod/.test(navigator.userAgent)&&navigator.canShare?.({files:[file]})){
    try{await navigator.share({files:[file]});camOn();await count(p);return}catch(e){if(e.name==="AbortError")return}}
@@ -460,6 +467,7 @@ function render(){
   if(p.ten)n.textContent+=" · Đăng bởi "+tenHT(p.owner,p.ten);
   const av=document.createElement("span");av.className="av";setAv(av,prof[p.owner]);n.prepend(av);n.append(hieu(p.owner));n.className="ai";n.onclick=()=>moHS(p.owner,p.ten);
   if(max>0&&p.downloads===max)d.classList.add("top");
+  if(p.them?.length)n.append(" · 📦 Bộ "+(p.them.length+1)+" ảnh");
   const nbl=btn(tomTat(p.id),()=>moBL(p));
   d.append(i,n,btn("Tải về máy",()=>download(p)),nbl);
   if(user){const has=saved().includes(p.id);
@@ -470,7 +478,7 @@ function render(){
    if(!confirm("Xoá ảnh này?"))return;
    const {error}=await sb.from("posts").delete().eq("id",p.id);
    if(error)return say("Chưa xoá được.");
-   await sb.storage.from("anh").remove([p.path]);if(p.vpath)await sb.storage.from("vip").remove([p.vpath]);load()}));
+   await sb.storage.from("anh").remove([p.path]);if(p.vpath)await sb.storage.from("vip").remove([p.vpath]);if(p.them?.length)await sb.storage.from(p.vip?"vip":"anh").remove(p.them);load()}));
   return d}));
  say(list.length?"":"Chưa có ảnh nào ở mục này.")}
 async function load(){
@@ -500,7 +508,7 @@ $("login").onsubmit=async e=>{e.preventDefault();if(!sb)return;
  const {data,error}=isNew?await sb.auth.signUp(c):await sb.auth.signInWithPassword(c);
  say(error?(/already/i.test(error.message)?"Tên này đã có người dùng.":/credentials/i.test(error.message)?"Sai tên hoặc mật khẩu.":error.message):isNew&&!data.session?"Chủ web cần tắt Confirm email trong Supabase.":"")};
 $("out").onclick=()=>sb.auth.signOut();
-$("up").onsubmit=async e=>{e.preventDefault();const f=$("file").files[0];$("send").disabled=true;say("Đang đăng ảnh…");
+$("up").onsubmit=async e=>{e.preventDefault();if($("file").files.length>20)return say("Mỗi bộ tối đa 20 ảnh.");const f=$("file").files[0];$("send").disabled=true;say("Đang đăng ảnh…");
  const path=user.id+"/"+crypto.randomUUID()+"."+f.type.split("/")[1].replace("jpeg","jpg");
  const row={title:$("title").value.trim(),cat:$("cat").value,path};let error;
  if($("cvip").checked){
@@ -511,6 +519,11 @@ $("up").onsubmit=async e=>{e.preventDefault();const f=$("file").files[0];$("send
    ({error}=await sb.storage.from("vip").upload(row.vpath,f));
    if(!error)({error}=await sb.storage.from("anh").upload(row.path,mo))}catch(x){error=x}}
  else({error}=await sb.storage.from("anh").upload(path,f));
+ const ds=[...$("file").files].slice(1),them=[];
+ if(!error){for(const g of ds){say("Đang đăng ảnh "+(them.length+2)+"/"+(ds.length+1)+"…");
+   const q=user.id+"/"+crypto.randomUUID()+"."+g.type.split("/")[1].replace("jpeg","jpg");
+   const r=await sb.storage.from(row.vip?"vip":"anh").upload(q,g);if(r.error){error=r.error;break}them.push(q)}}
+ if(them.length)row.them=them;
  if(!error)({error}=await sb.from("posts").insert(row));
  $("send").disabled=false;
  if(error)return say("Chưa đăng được: "+error.message);
@@ -571,9 +584,9 @@ B.dataset.v="tc";nut[0].setAttribute("aria-current","page")}</script>
 <script>{const k=document.getElementById("up");
 ["dragenter","dragover"].forEach(t=>k.addEventListener(t,e=>{e.preventDefault();k.classList.add("keo")}));
 k.addEventListener("dragleave",()=>k.classList.remove("keo"));
-k.addEventListener("drop",e=>{e.preventDefault();k.classList.remove("keo");const f=e.dataTransfer.files[0];
+k.addEventListener("drop",e=>{e.preventDefault();k.classList.remove("keo");const tat=[...e.dataTransfer.files].filter(x=>x.type.startsWith("image/")),f=tat[0];
  if(!f||!/^image\/(png|jpeg|webp|gif)$/.test(f.type))return say("Chỉ nhận ảnh PNG, JPG, WEBP hoặc GIF.");
- const d=new DataTransfer();d.items.add(f);document.getElementById("file").files=d.files;
+ const d=new DataTransfer();tat.forEach(x=>d.items.add(x));document.getElementById("file").files=d.files;
  const t=document.getElementById("title");if(!t.value)t.value=f.name.replace(/\.[^.]+$/,"").slice(0,60)});
 ["dragover","drop"].forEach(t=>addEventListener(t,e=>e.preventDefault()))}</script>
 <script>document.querySelectorAll("#loai button").forEach(b=>b.onclick=()=>{loai=b.dataset.l;document.querySelectorAll("#loai button").forEach(x=>x.setAttribute("aria-pressed",x===b));veBXH()})</script>
