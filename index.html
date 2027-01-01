@@ -323,8 +323,9 @@ function veBXH(){
 let tieuSu={};
 let dhMap={};
 const TEN={admin:"Admin",pho:"Admin 2",bakhi:"Bá Khí",docnhat:"Độc Nhất Vô Nhị"};
-const coDH=id=>chuc[id]?[chuc[id],"bakhi","docnhat"]:[];
-const deoDH=id=>(dhMap[id]||(chuc[id]?[chuc[id]]:[])).filter(k=>coDH(id).includes(k));
+let tang={};
+const coDH=id=>[...new Set([...(chuc[id]?[chuc[id],"bakhi","docnhat"]:[]),...(tang[id]||[])])].filter(k=>TEN[k]);
+const deoDH=id=>(dhMap[id]||(chuc[id]?[chuc[id]]:tang[id]||[])).filter(k=>coDH(id).includes(k));
 function iconDH(k){const e=document.createElement("span");e.className="hh "+k;e.setAttribute("role","img");e.setAttribute("aria-label","Danh hiệu "+TEN[k]);return e}
 function hieu(id,to){const e=document.createElement("span");e.className="dhb"+(to?" to":"");e.append(...deoDH(id).map(iconDH));return e}
 function baSo(id){const c=posts.filter(p=>p.owner===id);return [["Theo dõi",fl.filter(x=>x.target===id).length],["Lượt tải",c.reduce((a,p)=>a+(p.downloads||0),0)],["Bài đăng",c.length]].map(([t,n])=>"<div><b>"+Number(n)+"</b>"+t+"</div>").join("")}
@@ -488,7 +489,7 @@ async function load(){
  posts=data;
  laVip=false;vipUrl={};
  chuc={};{const v=await sb.from("vip").select("*");
-  if(!v.error){v.data.forEach(x=>{if(x.vai)chuc[x.id]=x.vai});const me=user&&v.data.find(x=>x.id===user.id);vipHet=me&&me.het_han?Date.parse(me.het_han):0;laVip=!!me&&(!vipHet||vipHet>Date.now())}}
+  if(!v.error){tang={};v.data.forEach(x=>{if(x.vai)chuc[x.id]=x.vai;if(x.tang)tang[x.id]=x.tang});const me=user&&v.data.find(x=>x.id===user.id);vipHet=me&&me.het_han?Date.parse(me.het_han):0;laVip=!!me&&(!vipHet||vipHet>Date.now())}}
  if(user)$("who").textContent="Chào "+tenHT(user.id,user.email.split("@")[0]);$("who").append(hieu(user.id));
  const ds=posts.filter(p=>p.vip).map(p=>p.vpath);
  if(laVip&&ds.length){const u=await sb.storage.from("vip").createSignedUrls(ds,3600);if(!u.error)u.data.forEach(x=>{if(x.signedUrl)vipUrl[x.path]=x.signedUrl})}
