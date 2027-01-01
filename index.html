@@ -472,6 +472,7 @@ function render(){
   const av=document.createElement("span");av.className="av";setAv(av,prof[p.owner]);n.prepend(av);n.append(hieu(p.owner));n.className="ai";n.onclick=()=>moHS(p.owner,p.ten);
   if(max>0&&p.downloads===max)d.classList.add("top");
   if(p.them?.length)n.append(" · 📦 Bộ "+(p.them.length+1)+" ảnh");
+  if(p.created_at)n.append(" · 📅 "+new Date(p.created_at).toLocaleDateString("vi-VN",{day:"2-digit",month:"2-digit",year:"numeric"}));
   const nbl=btn(tomTat(p.id),()=>moBL(p));
   d.append(i,n,btn("Tải về máy",()=>download(p)),nbl);
   if(user){const has=saved().includes(p.id);
