@@ -270,6 +270,22 @@ footer{background:#0f3d2e!important;color:#d1fae5!important;border:0!important;b
 @keyframes phapphu{from{transform:scale(.94,.98);opacity:.6}to{transform:scale(1.08,1.04);opacity:1}}
 @keyframes lan{from{transform:scale(.55);opacity:1}to{transform:scale(1.35);opacity:0}}
 @keyframes bay_len{from{translate:0 0;opacity:0}20%{opacity:1}to{translate:0 -370px;opacity:0}}</style>
+<style>
+#vhs{width:min(100vw,460px)!important;max-width:100vw!important;height:100dvh;max-height:100dvh!important;margin:auto;padding:0 0 12px!important;border:0!important;border-radius:0!important;background:#0a1245!important;color:#eef2ff;overflow:auto;text-align:center}
+#vhs header{display:flex;justify-content:space-between;align-items:center;padding:8px 10px}#vhs header b{font:italic 800 21px serif;color:#fff4c2;border:2px solid #e8c56a;border-radius:99px;padding:6px 22px;background:#101c63;text-shadow:0 0 8px #ffd76a}
+#vx{background:none!important;border:0!important;box-shadow:none!important;font-size:26px}
+#vcanh{position:relative;width:100%;aspect-ratio:1;overflow:hidden}#vnen{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#vsan{position:absolute;left:12%;right:12%;top:17%;bottom:3%}#vsan .aura{background:none;height:100%;border-radius:0}#vsan .aura>i{display:none}#vsan model-viewer{height:100%}
+.bien{position:absolute;z-index:3;left:8px;top:18%;width:58px;padding:14px 4px;border:2px solid #e8c56a;border-radius:18px;background:#0d1450cc;display:flex;flex-direction:column;align-items:center;gap:8px}.bien span{writing-mode:vertical-rl;text-orientation:upright;font:800 20px serif;color:#ffe08a;text-shadow:0 0 10px #ffb300;letter-spacing:-2px}.bien .v{width:28px;height:28px;line-height:28px;border-radius:50%;background:#c81e1e;font-style:normal;font-weight:800}
+.xoay{position:absolute;left:22%;right:22%;bottom:9%;height:15%;border-radius:50%;border:3px solid transparent;border-top-color:#ffe9a3;border-left-color:#ffd25e;filter:drop-shadow(0 0 6px #ffc93c);animation:xv 2.4s linear infinite;pointer-events:none}.x2{bottom:24%;left:26%;right:26%;animation-duration:3.2s;animation-direction:reverse}.x3{bottom:5%;left:17%;right:17%;z-index:2;animation-duration:4s}
+@keyframes xv{from{transform:rotateX(0) scale(1)}50%{transform:scale(1.08,.85) translateY(-8px);border-right-color:#ffe9a3}to{transform:scale(1)}}#vhs.tat .xoay{display:none}
+#vhs .khung{margin:0 10px;border:2px solid #4f8bff;border-radius:18px;background:linear-gradient(#14206e,#0c1550);box-shadow:0 0 18px #3b7bff88,inset 0 0 20px #1e3fae;padding:12px}
+.dau{display:flex;align-items:center;gap:12px;text-align:left}#vhs .dau .av{width:80px;height:80px;border-radius:14px;border:4px solid #ffd45e;box-shadow:0 0 14px #ffb300}.dau>div{flex:1;min-width:0}#vten{font-weight:800;font-size:24px}#vacc{color:#a9b8ee}
+#vbio{border:1px solid #6ea8ff;border-radius:99px;padding:12px}.hang{display:flex;justify-content:space-between;padding:10px 6px;border-bottom:1px solid #ffffff22}
+#vhs .baso div{background:#ffffff14!important;border:0;color:#c7d2fe!important}#vhs .baso b{color:#fff!important}
+#v-dh .odh{color:#1c2430}.hu{margin:12px 10px;border:2px solid #e8c56a;border-radius:99px;padding:8px;background:#101755}.hu small{display:block;color:#a9b8ee}.hu b{font:italic 800 21px serif;color:#ffe08a;text-shadow:0 0 12px #ffb300}
+#vhs .vtab{position:static;display:flex;gap:6px;background:none!important;border:0;box-shadow:none!important;padding:0 8px;margin:0}#vhs .vtab button{flex:1;margin:0;padding:12px 2px;background:#111c66!important;border:2px solid #4f8bff!important;color:#fff!important}#vhs .vtab button[aria-pressed=true]{background:linear-gradient(#b7791f,#7c4a0a)!important;border-color:#ffe08a!important}
+</style>
 </head><body class="khach"><main>
 <dialog id="chao" aria-labelledby="chaoh"><form method="dialog"><img src="linhvat.jpg" alt=""><h2 id="chaoh">Xin chào quý khách!</h2><p>Chào mừng đến với Nhật Thiên đạo hữu, trang web chuyên chia sẻ vật liệu hoạt hình.</p><button autofocus>Vào trang</button></form></dialog>
 <nav><b>Thiên Hoạt Hình Sa Điêu</b><a href="#kho">Kho vật liệu</a><a href="#tacgia">Tác giả</a><a href="#noiquy">Nội quy</a><a href="#hoptac">Hợp tác</a></nav>
@@ -285,7 +301,7 @@ footer{background:#0f3d2e!important;color:#d1fae5!important;border:0!important;b
 <input id="name" required pattern="[A-Za-z0-9_]{3,20}" maxlength="20" placeholder="Tên tài khoản (không dấu, không cách)" autocomplete="username" autocapitalize="none">
 <input id="pass" type="password" required minlength="6" placeholder="Mật khẩu (từ 6 ký tự)" autocomplete="current-password">
 <button name="in">Đăng nhập</button><button name="up">Đăng ký</button></form>
-<div class="box" id="acct" hidden><span class="av to" id="myav"></span><b id="who"></b><div id="tktoi" class="baso"></div><div class="xuong"><p>Tên hiển thị:</p><input id="tenht" maxlength="30" placeholder="Để trống thì dùng tên tài khoản"><p>Giới tính:</p><select id="gt"><option value="">Không tiết lộ</option><option>Nam</option><option>Nữ</option><option>Khác</option></select><button type="button" id="luuhs">💾 Lưu hồ sơ</button></div><p>Danh hiệu của bạn:</p><div id="khodh"></div><button type="button" id="mokd" hidden>🛡️ Kiểm duyệt</button><button type="button" id="lstai">📜 Lịch sử tải</button><button type="button" id="xemtoi">Xem hồ sơ của tôi</button><p>Tiểu sử của bạn:</p><textarea id="bio" maxlength="200" rows="3" placeholder="Giới thiệu đôi chút về bạn…"></textarea><button type="button" id="luubio">Lưu tiểu sử</button><p>Chọn avatar có sẵn:</p><div id="chon"></div><label>Hoặc tải ảnh của bạn:<input id="avf" type="file" accept="image/png,image/jpeg,image/webp"></label><button id="out">Đăng xuất</button></div>
+<div class="box" id="acct" hidden><span class="av to" id="myav"></span><b id="who"></b><div id="tktoi" class="baso"></div><div class="xuong"><p>Tên hiển thị:</p><input id="tenht" maxlength="30" placeholder="Để trống thì dùng tên tài khoản"><p>Tuổi:</p><input id="tuoi" type="number" min="1" max="120" placeholder="Để trống nếu không muốn hiện"><p>Giới tính:</p><select id="gt"><option value="">Không tiết lộ</option><option>Nam</option><option>Nữ</option><option>Khác</option></select><button type="button" id="luuhs">💾 Lưu hồ sơ</button></div><p>Danh hiệu của bạn:</p><div id="khodh"></div><button type="button" id="mokd" hidden>🛡️ Kiểm duyệt</button><button type="button" id="lstai">📜 Lịch sử tải</button><button type="button" id="xemtoi">Xem hồ sơ của tôi</button><p>Tiểu sử của bạn:</p><textarea id="bio" maxlength="200" rows="3" placeholder="Giới thiệu đôi chút về bạn…"></textarea><button type="button" id="luubio">Lưu tiểu sử</button><p>Chọn avatar có sẵn:</p><div id="chon"></div><label>Hoặc tải ảnh của bạn:<input id="avf" type="file" accept="image/png,image/jpeg,image/webp"></label><button id="out">Đăng xuất</button></div>
 <form class="box" id="up" hidden><b>Đăng ảnh mới</b>
 <input id="title" required maxlength="60" placeholder="Tên ảnh">
 <select id="cat"><option>Nhân vật</option><option>Hiệu ứng</option><option>Bối cảnh</option><option>Đạo cụ</option><option>Biểu cảm</option></select>
@@ -414,6 +430,7 @@ function hsToi(){if(!user)return;nv3d($("acct"),user.id);$("mokd").hidden=!laMod
   b.setAttribute("aria-pressed",on);d.append(iconDH(k),t,b);return d}));
  if(!co.length)$("khodh").textContent="Bạn chưa có danh hiệu nào."}
 function moHS(id,ten){
+ if(chuc[id]==="admin")return moVip(id,ten);
  ten=ten||posts.find(p=>p.owner===id)?.ten||(user&&user.id===id?user.email.split("@")[0]:"Thành viên");
  const cua=posts.filter(p=>p.owner===id);setAv($("hsav"),prof[id]); $("hsten").textContent=tenHT(id,ten);if(chuc[id]==="admin")$("hsten").append(tich());$("hsten").dataset.ten=ten;$("tenthat").textContent=tenHT(id,ten)!==ten?"Tên tài khoản: "+ten:"";
  const m=hs[id]||{};$("hsgt").textContent=m.gt?"Giới tính: "+m.gt:"";
@@ -444,7 +461,7 @@ function veNV(){
  $("nhan").disabled=!user||!du||td.nhan||Date.now()>HET;
  $("nhan").textContent=td.nhan?"Đã nhận quà ✔":"🎁 Nhận VIP"}
 async function tienDo(){td={};if(user){const r=await sb.rpc("su_kien");if(!r.error&&r.data)td=r.data}veNV()}
-function veTD(id){const b=$("td");b.hidden=!!user&&user.id===id;const co=!!user&&fl.some(x=>x.follower===user.id&&x.target===id);
+function veTD(id){const b=$("td");if(chuc[id]!=="admin")$("hsso").after(b);else $("vtd").append(b);b.hidden=!!user&&user.id===id;const co=!!user&&fl.some(x=>x.follower===user.id&&x.target===id);
  b.textContent=co?"✔ Đang theo dõi":"➕ Theo dõi";
  b.onclick=async()=>{if(!user){b.textContent="Hãy đăng nhập ở mục Hồ sơ";return}
   const r=co?await sb.from("follows").delete().eq("follower",user.id).eq("target",id):await sb.from("follows").insert({target:id});
@@ -453,8 +470,8 @@ function veTD(id){const b=$("td");b.hidden=!!user&&user.id===id;const co=!!user&
 let hs={};
 function napToi(){if(!user)return;const m=hs[user.id]||{};
  if(napToi.id===user.id)return;napToi.id=user.id;
- $("tenht").value=m.ten_ht||"";$("gt").value=m.gt||"";}
-async function luuHS(){if(!user)return;const moi={id:user.id,ten_ht:$("tenht").value.trim(),gt:$("gt").value};
+ $("tenht").value=m.ten_ht||"";$("gt").value=m.gt||"";$("tuoi").value=m.tuoi||"";}
+async function luuHS(){if(!user)return;const moi={id:user.id,ten_ht:$("tenht").value.trim(),gt:$("gt").value,tuoi:Number($("tuoi").value)||null};
  const {error}=await sb.from("profiles").upsert(moi);
  if(error)return say("Chưa lưu được hồ sơ: "+error.message);
  hs[user.id]=moi;hsToi();render();say("Đã lưu hồ sơ.")}
@@ -488,6 +505,21 @@ function nv3d(el,id){let m=el.querySelector(":scope>.aura");
   for(const c of ["lua","vong","vong v2"]){const e=document.createElement("i");e.className=c;m.append(e)}
   for(let i=0;i<16;i++){const e=document.createElement("i");e.className="khi";e.style.left=8+(i*53)%84+"%";e.style.animationDelay=-(i*.37)+"s";e.style.animationDuration=1.8+(i%4)*.4+"s";m.append(e)}
   m.append(v);el.prepend(m)}}
+function vTab(k){for(const t of ["tt","dh","cd"]){$("v-"+t).hidden=t!==k;$("vt-"+t).setAttribute("aria-pressed",t===k)}}
+function moVip(id,ten){
+ ten=ten||posts.find(p=>p.owner===id)?.ten||(user&&user.id===id?user.email.split("@")[0]:"manhbakhidz");
+ const m=hs[id]||{},toi=!!user&&user.id===id,h=tenHT(id,ten);
+ $("vbien").textContent=h;$("vten").textContent=h;$("vten").append(tich());$("vacc").textContent="@"+ten;
+ setAv($("vav"),prof[id]);$("vbio").textContent=tieuSu[id]||"Chưa có tiểu sử.";$("vtuoi").textContent=m.tuoi||"—";$("vgt").textContent=m.gt||"—";
+ $("vso").innerHTML=baSo(id);veTD(id);
+ $("v-dh").replaceChildren(...(toi?[$("khodh")]:[hieu(id,true)]));if(toi)hsToi();
+ $("vsua").hidden=!toi;$("vbd").hidden=!user||toi;$("vbdin").value=bd[id]||"";
+ $("vbdl").onclick=async()=>{$("bdin").value=$("vbdin").value;await luuBD(id,ten)};
+ $("vchia").onclick=async()=>{const u=location.origin+location.pathname+"?u="+id;
+  try{if(navigator.share)await navigator.share({title:h,url:u});else{await navigator.clipboard.writeText(u);$("vm").textContent="Đã chép link hồ sơ."}}catch(e){}};
+ nv3d($("vsan"),id);const bg=$("vnen");if(!bg.src)bg.src="nen-hoso.mp4";bg.play().catch(()=>{});
+ vTab("tt");if(!$("vhs").open)$("vhs").showModal()}
+let daMoU=false;
 async function count(p){
  const {data,error}=await sb.rpc("count_download",{post:p.id});
  if(!error&&typeof data==="number"){p.downloads=data;
@@ -565,7 +597,7 @@ async function load(){
  const f=await sb.from("follows").select("*");if(!f.error)fl=f.data;tienDo();
  bd={};if(user){const b=await sb.from("nicknames").select("*");if(!b.error)bd=Object.fromEntries(b.data.map(x=>[x.target,x.ten]))}
  coBL=!c.error&&!x.error;if(coBL){soBL=c.data;cx=x.data}
- showAv();nen($("acct"),user&&chuc[user.id]);hsToi();render()}
+ showAv();nen($("acct"),user&&chuc[user.id]);hsToi();render();const u=new URLSearchParams(location.search).get("u");if(u&&!daMoU&&/^[0-9a-f-]{36}$/i.test(u)){daMoU=true;moHS(u)}}
 $("q").oninput=()=>sb&&render();
 $("login").onsubmit=async e=>{e.preventDefault();if(!sb)return;
  const c={email:$("name").value.trim().toLowerCase()+DUOI,password:$("pass").value},isNew=e.submitter?.name==="up";
@@ -631,7 +663,7 @@ const doc=k=>{try{return localStorage.getItem(k)}catch(e){return null}},ghi=(k,v
 function mo(v){B.dataset.v=v;nut.forEach(b=>b.dataset.v===v?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current"));
  const tabs=[...document.querySelectorAll("#tabs button")];
  if(v==="yt"){tabs[tabs.length-1].click();document.getElementById("kho").scrollIntoView()}
- else{if(v==="tc")tabs[0].click();scrollTo(0,0)}}
+ else{if(v==="tc")tabs[0].click();scrollTo(0,0);if(v==="hs"&&user&&chuc[user.id]==="admin")moVip(user.id)}}
 nut.forEach(b=>b.onclick=()=>mo(b.dataset.v));
 document.querySelectorAll("nav a").forEach(a=>a.addEventListener("click",()=>{B.dataset.v="tc"}));
 [["cam","am","imlang"],["cgiay","giay","itgiay"]].forEach(([id,k,c])=>{const o=document.getElementById(id);o.checked=doc(k)!=="0";B.classList.toggle(c,!o.checked);
@@ -684,4 +716,15 @@ $("lstai").onclick=()=>moLS("tai");$("lsvip").onclick=()=>moLS("vip")</script>
 <dialog id="bc" aria-labelledby="bch"><h2 id="bch">🚩 Báo cáo ảnh</h2><select id="bcly"><option value="" disabled>Chọn lý do</option><option>Nội dung phản cảm</option><option>Lấy ảnh của người khác</option><option>Spam, quảng cáo</option><option>Lý do khác</option></select><button type="button" id="bcgui">Gửi báo cáo</button><p id="bcm" role="status"></p><form method="dialog"><button>Đóng</button></form></dialog>
 <dialog id="kd" aria-labelledby="kdh"><h2 id="kdh">🛡️ Kiểm duyệt</h2><div id="kdds"></div><form method="dialog"><button>Đóng</button></form></dialog>
 <script>$("mokd").onclick=moKD;$("bcgui").onclick=()=>{if(!$("bcly").value){$("bcm").textContent="Hãy chọn lý do.";return}guiBC()}</script>
+<dialog id="vhs" aria-label="Hồ sơ nhân vật"><header><b>Hồ Sơ Nhân Vật</b><button type="button" id="vx" aria-label="Đóng">✕</button></header>
+<div id="vcanh"><video id="vnen" muted loop autoplay playsinline aria-hidden="true"></video><div class="bien"><span id="vbien"></span><i class="v">V</i></div><i class="xoay"></i><i class="xoay x2"></i><div id="vsan"></div><i class="xoay x3"></i></div>
+<section id="v-tt" class="khung"><div class="dau"><span class="av" id="vav"></span><div><div id="vten"></div><small id="vacc"></small></div><button type="button" id="vchia" aria-label="Chia sẻ hồ sơ">↗</button></div><p id="vm" role="status"></p><p id="vbio"></p>
+<div class="hang"><span>🎂 Tuổi</span><b id="vtuoi"></b></div><div class="hang"><span>⚥ Giới tính</span><b id="vgt"></b></div><div id="vso" class="baso"></div><div id="vtd"></div></section>
+<section id="v-dh" class="khung"></section>
+<section id="v-cd" class="khung"><button type="button" id="vsua">✏️ Chỉnh sửa hồ sơ</button><div id="vbd"><input id="vbdin" maxlength="30" placeholder="Đặt biệt danh"><button type="button" id="vbdl">Lưu biệt danh</button></div><label><input type="checkbox" id="vfx" checked> Hiệu ứng quanh nhân vật</label></section>
+<div class="hu"><small>Hiệu ứng</small><b>✦ Nguyệt Hạ Bá Khí ✦</b></div>
+<nav class="vtab"><button type="button" id="vt-dh">🏅 Danh Hiệu</button><button type="button" id="vt-tt">👤 Thông Tin</button><button type="button" id="vt-cd">⚙ Cài Đặt</button></nav></dialog>
+<script>for(const k of ["tt","dh","cd"])$("vt-"+k).onclick=()=>vTab(k);$("vtd").append($("td"));
+$("vx").onclick=$("vsua").onclick=()=>$("vhs").close();$("vfx").onchange=e=>$("vhs").classList.toggle("tat",!e.target.checked);
+$("vhs").addEventListener("close",()=>$("vnen").pause())</script>
 </body></html>
