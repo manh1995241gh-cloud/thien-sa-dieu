@@ -473,7 +473,7 @@ async function moKD(){if(!laMod())return;const o=$("kdds");if(!$("kd").open)$("k
 function nv3d(el,id){let m=el.querySelector(":scope>model-viewer");
  if(chuc[id]!=="admin"){m?.remove();return}
  if(!document.getElementById("mvjs")){const j=document.createElement("script");j.id="mvjs";j.type="module";j.src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js";document.head.append(j)}
- if(!m){m=document.createElement("model-viewer");m.setAttribute("src","nhanvat.glb?v=2");m.setAttribute("alt","Nhân vật 3D, vuốt để xoay");
+ if(!m){m=document.createElement("model-viewer");m.setAttribute("src","nhanvat.glb?v=3");m.setAttribute("alt","Nhân vật 3D, vuốt để xoay");
   ["camera-controls","autoplay","disable-zoom"].forEach(a=>m.setAttribute(a,""));m.setAttribute("touch-action","pan-y");el.prepend(m)}}
 async function count(p){
  const {data,error}=await sb.rpc("count_download",{post:p.id});
