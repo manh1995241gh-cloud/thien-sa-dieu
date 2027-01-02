@@ -261,6 +261,15 @@ footer{background:#0f3d2e!important;color:#d1fae5!important;border:0!important;b
 </style>
 <style>#kd{width:min(94vw,460px);max-height:84vh}.kdm{border-bottom:1px solid #e4e7ec;padding:10px 0;text-align:center}.kdm img{width:100%;max-height:220px;object-fit:contain;border-radius:10px}</style>
 <style>model-viewer{display:block;width:100%;height:340px;background:transparent}</style>
+<style>.aura{position:relative;isolation:isolate;overflow:hidden;border-radius:16px;background:radial-gradient(ellipse at 50% 60%,#0b3a75,#04101f 72%)}
+.aura model-viewer{position:relative;z-index:1}.aura i{position:absolute;pointer-events:none;display:block}
+.aura .lua{inset:4% 16% 6%;border-radius:50% 50% 45% 45%;background:conic-gradient(from 0deg,#00d5ff00,#00d5ffcc,#1f6bff00,#5ef2ffcc,#1f6bff00,#00d5ffcc,#00d5ff00);filter:blur(22px);animation:phapphu 1.1s ease-in-out infinite alternate}
+.aura .vong{left:18%;right:18%;bottom:6%;height:52px;border-radius:50%;border:3px solid #6ff3ff;box-shadow:0 0 16px #00c8ff,inset 0 0 16px #00c8ff;animation:lan 1.8s ease-out infinite}
+.aura .v2{animation-delay:-.9s}
+.aura .khi{bottom:-40px;width:4px;height:34px;border-radius:9px;background:linear-gradient(#0000,#9ff8ff,#1f8bff00);box-shadow:0 0 10px 2px #00c8ff;animation:bay_len linear infinite;z-index:2}
+@keyframes phapphu{from{transform:scale(.94,.98);opacity:.6}to{transform:scale(1.08,1.04);opacity:1}}
+@keyframes lan{from{transform:scale(.55);opacity:1}to{transform:scale(1.35);opacity:0}}
+@keyframes bay_len{from{translate:0 0;opacity:0}20%{opacity:1}to{translate:0 -370px;opacity:0}}</style>
 </head><body class="khach"><main>
 <dialog id="chao" aria-labelledby="chaoh"><form method="dialog"><img src="linhvat.jpg" alt=""><h2 id="chaoh">Xin chào quý khách!</h2><p>Chào mừng đến với Nhật Thiên đạo hữu, trang web chuyên chia sẻ vật liệu hoạt hình.</p><button autofocus>Vào trang</button></form></dialog>
 <nav><b>Thiên Hoạt Hình Sa Điêu</b><a href="#kho">Kho vật liệu</a><a href="#tacgia">Tác giả</a><a href="#noiquy">Nội quy</a><a href="#hoptac">Hợp tác</a></nav>
@@ -470,11 +479,15 @@ async function moKD(){if(!laMod())return;const o=$("kdds");if(!$("kd").open)$("k
   if(laAdmin()||user.id===p.owner)d.append(btn("Xoá bài",()=>xoaBai(p)));
   return d}));
  if(!ds.length)o.textContent="Không có bài nào cần xử lý."}
-function nv3d(el,id){let m=el.querySelector(":scope>model-viewer");
+function nv3d(el,id){let m=el.querySelector(":scope>.aura");
  if(chuc[id]!=="admin"){m?.remove();return}
  if(!document.getElementById("mvjs")){const j=document.createElement("script");j.id="mvjs";j.type="module";j.src="https://cdn.jsdelivr.net/npm/@google/model-viewer@4.0.0/dist/model-viewer.min.js";document.head.append(j)}
- if(!m){m=document.createElement("model-viewer");m.setAttribute("src","nhanvat.glb?v=3");m.setAttribute("alt","Nhân vật 3D, vuốt để xoay");
-  ["camera-controls","autoplay","disable-zoom"].forEach(a=>m.setAttribute(a,""));m.setAttribute("touch-action","pan-y");el.prepend(m)}}
+ if(!m){m=document.createElement("model-viewer");m.setAttribute("src","nhanvat.glb?v=4");m.setAttribute("alt","Nhân vật 3D, vuốt để xoay");
+  ["camera-controls","autoplay","disable-zoom"].forEach(a=>m.setAttribute(a,""));m.setAttribute("touch-action","pan-y");m.setAttribute("interaction-prompt","none");
+  const v=m;m=document.createElement("div");m.className="aura";
+  for(const c of ["lua","vong","vong v2"]){const e=document.createElement("i");e.className=c;m.append(e)}
+  for(let i=0;i<16;i++){const e=document.createElement("i");e.className="khi";e.style.left=8+(i*53)%84+"%";e.style.animationDelay=-(i*.37)+"s";e.style.animationDuration=1.8+(i%4)*.4+"s";m.append(e)}
+  m.append(v);el.prepend(m)}}
 async function count(p){
  const {data,error}=await sb.rpc("count_download",{post:p.id});
  if(!error&&typeof data==="number"){p.downloads=data;
